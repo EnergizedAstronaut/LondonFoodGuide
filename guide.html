@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London — The Little Black Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#F5EFE4;--ink:#1A1410;--rust:#C4541A;--gold:#D4A847;--green:#2D6A4F;--mint:#52B788;--grey:#6B5E52;--paper:#EDE5D8;--red:#9B2C2C}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* HERO */
+.hero{min-height:88vh;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 85%,rgba(196,84,26,.22) 0%,transparent 55%),radial-gradient(ellipse 50% 70% at 85% 15%,rgba(212,168,71,.14) 0%,transparent 50%),#1A1410}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,239,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,239,228,.035) 1px,transparent 1px);background-size:56px 56px}
+nav{position:relative;z-index:10;padding:28px 52px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(245,239,228,.08);gap:24px}
+.nav-logo{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,239,228,.45);text-decoration:none}
+.nav-links{display:flex;gap:28px;flex-wrap:wrap}
+.nav-links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,228,.35);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:rgba(245,239,228,.8)}
+.hero-body{flex:1;position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center;padding:64px 52px;max-width:880px}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--rust)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(54px,8.5vw,106px);font-weight:900;line-height:.92;color:var(--cream);letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--gold);display:block}
+.hero-desc{margin-top:36px;font-size:17px;line-height:1.75;color:rgba(245,239,228,.55);max-width:520px}
+.hero-stats{position:relative;z-index:10;padding:24px 52px;border-top:1px solid rgba(245,239,228,.07);display:flex;gap:44px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;gap:3px}
+.stat-n{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--cream)}
+.stat-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,228,.28)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-body>*{animation:fadeUp .75s ease forwards;opacity:0}
+.eyebrow{animation-delay:.1s}h1{animation-delay:.25s}.hero-desc{animation-delay:.4s}
+
+/* LAYOUT */
+section.block{padding:88px 0}
+section.block.alt{background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 52px}
+.sec-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,52px);font-weight:700;line-height:1.05;color:var(--ink);margin-bottom:12px}
+.sec-title em{font-style:italic;color:var(--rust)}
+.sec-lede{color:var(--grey);font-size:15px;line-height:1.7;max-width:520px;margin-bottom:48px}
+.sec-div{display:flex;align-items:center;gap:20px;margin:40px 0 24px}
+.sec-div:first-of-type{margin-top:0}
+.sec-div-line{flex:1;height:1px;background:rgba(107,94,82,.18)}
+.sec-div-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--grey)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(107,94,82,.13)}
+.card{background:var(--cream);padding:30px 26px;transition:background .18s;display:flex;flex-direction:column}
+.alt .card{background:#F8F3EA}
+.card:hover{background:#FBF7F0}
+.card-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;min-height:0}
+.badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:2px;background:rgba(212,168,71,.15);border:1px solid rgba(212,168,71,.45);color:#7a5f10}
+.badge.top{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.badge.warn{background:rgba(155,44,44,.08);border-color:rgba(155,44,44,.35);color:var(--red)}
+.badge.veg{background:rgba(45,106,79,.1);border-color:rgba(45,106,79,.3);color:var(--green)}
+.card-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:4px}
+.card-cat{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px}
+.card-desc{font-size:13px;line-height:1.72;color:var(--grey);margin-bottom:18px;flex:1}
+.card-link{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-top:1px solid rgba(107,94,82,.14);padding-top:14px}
+.card-link:hover{color:var(--rust)}
+
+/* CHECKLIST */
+.todo{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(107,94,82,.13)}
+.todo label{background:var(--cream);display:flex;gap:14px;align-items:flex-start;padding:18px 22px;cursor:pointer;transition:background .18s}
+.todo label:hover{background:#FBF7F0}
+.todo input{appearance:none;flex-shrink:0;width:18px;height:18px;border:1.5px solid var(--grey);border-radius:3px;margin-top:3px;display:grid;place-content:center;cursor:pointer}
+.todo input:checked{background:var(--green);border-color:var(--green)}
+.todo input:checked::after{content:'✓';color:var(--cream);font-size:12px;line-height:1}
+.todo .t-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.25}
+.todo .t-note{font-size:12.5px;color:var(--grey);line-height:1.55;margin-top:3px}
+.todo .t-note a{color:var(--rust)}
+.todo input:checked ~ div .t-name{text-decoration:line-through;color:var(--grey)}
+.todo-meta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin:-28px 0 24px}
+
+/* FOOTER */
+footer{background:var(--ink);padding:44px 52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer a,footer .logo{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,228,.35);text-decoration:none}
+footer p{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:rgba(245,239,228,.25);text-align:right;line-height:1.7}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  nav,.hero-body,.hero-stats,.wrap,footer{padding-left:24px;padding-right:24px}
+  .grid,.todo{grid-template-columns:1fr}
+  .nav-links{display:none}
+  footer{flex-direction:column;align-items:flex-start}
+  footer p{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <nav>
+    <a class="nav-logo" href="index.html">← Halal Guide</a>
+    <div class="nav-links">
+      <a href="#essentials">Essentials</a>
+      <a href="#sweet">Sweet</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#vegan">Vegan</a>
+      <a href="#try">To Try</a>
+      <a href="#shopping">Shopping</a>
+    </div>
+  </nav>
+  <div class="hero-body">
+    <div class="eyebrow">Personal picks · tried &amp; trusted</div>
+    <h1>London —<em>the little black book</em></h1>
+    <p class="hero-desc">The cab from the airport, the barber to ask for, the pasta worth crossing town for, and the shops on Jermyn Street. Every tap opens the place in Google Maps.</p>
+  </div>
+  <div class="hero-stats" id="stats"></div>
+</section>
+
+<section class="block" id="essentials">
+  <div class="wrap">
+    <div class="sec-tag">Arrive &amp; get sorted</div>
+    <div class="sec-title">The <em>essentials</em></div>
+    <p class="sec-lede">Two things to sort before anything else.</p>
+    <div class="grid" data-list="essentials"></div>
+  </div>
+</section>
+
+<section class="block alt" id="sweet">
+  <div class="wrap">
+    <div class="sec-tag">Bakeries · matcha · desserts</div>
+    <div class="sec-title">Something <em>sweet</em></div>
+    <p class="sec-lede">Pastries in the morning, matcha in the afternoon, ice cream in Chinatown after dinner.</p>
+    <div class="sec-div"><div class="sec-div-label">Pastries &amp; bakeries</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="bakeries"></div>
+    <div class="sec-div"><div class="sec-div-label">Matcha</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="matcha"></div>
+    <div class="sec-div"><div class="sec-div-label">Desserts</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="desserts"></div>
+  </div>
+</section>
+
+<section class="block" id="restaurants">
+  <div class="wrap">
+    <div class="sec-tag">Fifteen favourites</div>
+    <div class="sec-title">Where to <em>eat</em></div>
+    <p class="sec-lede">From a walk-in noodle bar to the restaurant to propose in.</p>
+    <div class="grid" data-list="restaurants"></div>
+  </div>
+</section>
+
+<section class="block alt" id="vegan">
+  <div class="wrap">
+    <div class="sec-tag">Plant-based</div>
+    <div class="sec-title"><em>Vegan</em> &amp; veggie</div>
+    <p class="sec-lede">From fast and casual to tasting-menu portions.</p>
+    <div class="grid" data-list="vegan"></div>
+  </div>
+</section>
+
+<section class="block" id="try">
+  <div class="wrap">
+    <div class="sec-tag">The wishlist</div>
+    <div class="sec-title">Still <em>to try</em></div>
+    <p class="sec-lede">Tick them off as you go. Ticks are saved in this browser.</p>
+    <div class="todo-meta" id="todo-count"></div>
+    <div class="todo" id="todo"></div>
+  </div>
+</section>
+
+<section class="block alt" id="shopping">
+  <div class="wrap">
+    <div class="sec-tag">Beyond food</div>
+    <div class="sec-title"><em>Shopping</em></div>
+    <p class="sec-lede">Grooming, tea, tailoring and vintage.</p>
+    <div class="sec-div"><div class="sec-div-label">Grooming &amp; tea</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="tea"></div>
+    <div class="sec-div"><div class="sec-div-label">Menswear streets</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="menswear"></div>
+    <div class="sec-div"><div class="sec-div-label">Vintage &amp; outlet</div><div class="sec-div-line"></div></div>
+    <div class="grid" data-list="vintage"></div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html">← London Halal Food Guide</a>
+  <p>Personal recommendations.<br>Check opening hours before you go.</p>
+</footer>
+
+<script>
+// Each entry: n = name, c = category line, d = note, b = badges [text, style], q = Maps search override
+const DATA = {
+  essentials: [
+    {n:"Airport Pickups London", c:"Airport cab", d:"The go-to for getting to and from the airport.", b:[["Book ahead"]]},
+    {n:"Truefitt & Hill", c:"Barbershop · St James's", d:"Best barbershop in town. Ask for Jason.", b:[["Ask for Jason","top"]], q:"Truefitt & Hill St James's Street London"}
+  ],
+  bakeries: [
+    {n:"Rinkoff's Bakery", c:"Bakery · No. 1", d:"Top pick for pastries.", b:[["#1","top"]], q:"Rinkoffs Bakery London"},
+    {n:"Fortitude Bakehouse", c:"Bakery · No. 2", d:"A close second.", b:[["#2"]]},
+    {n:"Chinatown Bakery", c:"Chinese bakery · Chinatown", d:"On Newport. The Chinese bakery to go to.", q:"Chinatown Bakery Newport London"}
+  ],
+  matcha: [
+    {n:"Tsujiri", c:"Matcha · No. 1", d:"Best matcha place.", b:[["#1","top"]], q:"Tsujiri London"},
+    {n:"Jenki", c:"Matcha · Chain", d:"The pick if you want a chain.", b:[["Chain"]], q:"Jenki matcha London"}
+  ],
+  desserts: [
+    {n:"Mamosan Ice Cream", c:"Ice cream · Chinatown", d:"The dessert stop in Chinatown.", q:"Mamosan ice cream Chinatown London"}
+  ],
+  restaurants: [
+    {n:"Fadiga Bolognese Ristorante", c:"Italian · Best pasta", d:"Best pasta place in London.", b:[["Best pasta","top"]], q:"Fadiga Ristorante Bolognese London"},
+    {n:"Madison's", c:"Best al fresco", d:"Best spot for eating outdoors.", b:[["Al fresco"]], q:"Madison St Paul's London"},
+    {n:"Dishoom", c:"Indian · Chain", d:"Best Indian chain. Their meat is halal, so stick to the vegetarian dishes.", b:[["Halal meat — avoid","warn"]], q:"Dishoom London"},
+    {n:"Flat Iron", c:"Steak · Best value", d:"Best value-for-money steak.", b:[["Value"]], q:"Flat Iron steak London"},
+    {n:"Sanjugo", c:"Japanese · Best Japanese", d:"Best Japanese in London.", b:[["Best Japanese","top"]], q:"Sanjugo London"},
+    {n:"Eat Tokyo", c:"Japanese · Traditional", d:"Traditional and low-key Japanese.", q:"Eat Tokyo London"},
+    {n:"The Devonshire", c:"Pub · Sunday roast · Soho", d:"Best classic Sunday roast. (Also on the list: the Libertine in Soho.)", b:[["Sunday roast","top"]], q:"The Devonshire Soho London"},
+    {n:"Colonel Saab", c:"Indian · Premium", d:"Premium and unique Indian flavours.", q:"Colonel Saab London"},
+    {n:"Yayaca", c:"Greek · Hackney", d:"Greek. The owner is from Ioannina (ο ιδιοκτήτης είναι Γιαννιώτης).", q:"Yayaca Restaurant Hackney"},
+    {n:"Los Mochis", c:"Mexican × Japanese", d:"Mexican food with Japanese influence.", q:"Los Mochis London"},
+    {n:"Noodle Inn", c:"Noodle bar · Budget", d:"Best budget noodle bar. Chinatown, or the bigger Shoreditch branch.", b:[["Walk-in only","warn"],["Budget"]], q:"Noodle Inn London"},
+    {n:"Clos Maggiore", c:"French · Covent Garden", d:"The restaurant to propose in. Book 1–2 months ahead for the right slot. Lin thinks it's overrated.", b:[["Book 1–2 months ahead","warn"]], q:"Clos Maggiore London"},
+    {n:"Gordon's Wine Bar", c:"Wine bar · Embankment", d:"Romantic, speakeasy-style wine bar.", b:[["Date night"]], q:"Gordon's Wine Bar London"},
+    {n:"The Best Kebab", c:"Turkish · Walworth", d:"Best kebab and Turkish food. It doesn't look like much from the outside, but the food is amazing. The area is very dodgy, so go in daylight.", b:[["Daylight only","warn"]], q:"The Best Kebab 294 Walworth Rd SE17 2TE"},
+    {n:"Saint Louie", c:"Coffee · Garden · Walworth", d:"Best coffee with a garden, in the crypt at St Peter's Church, Liverpool Grove. Text Panos before you go.", b:[["Text Panos first"]], q:"Saint Louie The Crypt St Peter's Church Walworth Liverpool Grove"}
+  ],
+  vegan: [
+    {n:"Purezza", c:"Vegan pizza", d:"The vegan pizza place.", b:[["Pizza","veg"]], q:"Purezza London"},
+    {n:"Studio Gauthier", c:"Vegan · Fine dining", d:"Plant-based fine dining.", b:[["Vegan","veg"]], q:"Studio Gauthier London"},
+    {n:"Mildreds", c:"Vegan · Casual", d:"Fast-food style. Note: low in protein.", b:[["Casual","veg"]], q:"Mildreds London"},
+    {n:"Tendril", c:"Vegan-ish · Intimate", d:"Intimate, Michelin-style, with vegetarian options.", b:[["Intimate","veg"]], q:"Tendril London"},
+    {n:"Happy Carrot", c:"Vegan · Tasting portions", d:"Michelin-style portions, intimate room.", b:[["Intimate","veg"]], q:"Happy Carrot London"},
+    {n:"Holy Carrot", c:"Vegan · Spitalfields", d:"The laid-back option.", b:[["Laid back","veg"]], q:"Holy Carrot Spitalfields London"}
+  ],
+  tea: [
+    {n:"Taylor of Old Bond Street", c:"Grooming · Mayfair", d:"Best grooming products store.", b:[["Grooming","top"]], q:"Taylor of Old Bond Street London"},
+    {n:"Postcard Teas", c:"Tea · Mayfair", d:"Excellent classic English teas in central London. Good for souvenirs.", b:[["Souvenirs"]], q:"Postcard Teas London"},
+    {n:"Mei Leaf", c:"Tea · Tasting room", d:"For everything else, with space to sit down and taste.", b:[["Sit & taste"]], q:"Mei Leaf London"}
+  ],
+  menswear: [
+    {n:"Savile Row", c:"Suits", d:"The street for tailoring.", q:"Savile Row London"},
+    {n:"Jermyn Street", c:"Everything else", d:"Shirts, shoes and accessories.", q:"Jermyn Street London"},
+    {n:"Son of a Stag", c:"Denim · Brick Lane", d:"Everything denim.", q:"Son of a Stag Brick Lane London"}
+  ],
+  vintage: [
+    {n:"Vintage market, Shoreditch", c:"Vintage · Shoreditch", d:"First stop for vintage.", q:"Vintage market Shoreditch London"},
+    {n:"Notting Hill vintage", c:"Vintage · Notting Hill", d:"The Notting Hill vintage shops.", q:"Vintage shops Notting Hill London"},
+    {n:"Savile Row vintage shop", c:"Vintage tailoring", d:"Pre-owned tailoring.", q:"Savile Row vintage shop London"},
+    {n:"DP-US", c:"Outlet", d:"The outlet shopping pick.", b:[["Outlet"]], q:"DP-US outlet London"}
+  ]
+};
+
+const TODO = [
+  {n:"De Amicis", d:'Italian. <a href="https://www.deamicis.co.uk" target="_blank" rel="noopener">deamicis.co.uk</a>'},
+  {n:"La Mia Mamma", d:"Italian"},
+  {n:"Granger & Co", d:"For breakfast"},
+  {n:"Tasty Gyros", d:"Greek street food"},
+  {n:"Rules Restaurant", d:"Covent Garden"},
+  {n:"Ronnie's", d:"Jermyn Street"},
+  {n:"Duke's Bar", d:"For a martini"},
+  {n:"Bar Termini", d:"Soho"},
+  {n:"Kricket", d:"Indian"},
+  {n:"Andy's Greek Taverna", d:"North London"},
+  {n:"Master Wei", d:"🍜 Biang biang noodles · Bloomsbury"},
+  {n:"Three Uncles", d:"🍗 Cantonese roast meats · Brixton"},
+  {n:"Yi-Ban", d:"🏮 Dim sum · Royal Docks"},
+  {n:"Etles", d:"🍲 Uyghur cuisine · Walthamstow"},
+  {n:"Min Jiang", d:"🦆 Peking duck · Kensington"},
+  {n:"Fiery Flavors", d:"🔥 Food from Hunan · Surrey Quays"}
+];
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+document.querySelectorAll("[data-list]").forEach(el => {
+  el.innerHTML = DATA[el.dataset.list].map(p => `
+    <div class="card">
+      ${p.b ? `<div class="card-badges">${p.b.map(([t,k]) => `<span class="badge ${k||""}">${esc(t)}</span>`).join("")}</div>` : ""}
+      <div class="card-name">${esc(p.n)}</div>
+      <div class="card-cat">${esc(p.c)}</div>
+      <div class="card-desc">${esc(p.d)}</div>
+      <a class="card-link" href="${maps(p.q || p.n + " London")}" target="_blank" rel="noopener">Open in Maps →</a>
+    </div>`).join("");
+});
+
+const KEY = "ldn-guide-tried";
+const tried = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const todoEl = document.getElementById("todo");
+const countEl = document.getElementById("todo-count");
+const renderCount = () => countEl.textContent = `${tried.size} of ${TODO.length} tried`;
+todoEl.innerHTML = TODO.map((t,i) => `
+  <label>
+    <input type="checkbox" data-n="${esc(t.n)}" ${tried.has(t.n) ? "checked" : ""}>
+    <div><div class="t-name">${esc(t.n)}</div><div class="t-note">${t.d}</div></div>
+  </label>`).join("");
+todoEl.addEventListener("change", e => {
+  const n = e.target.dataset.n;
+  e.target.checked ? tried.add(n) : tried.delete(n);
+  localStorage.setItem(KEY, JSON.stringify([...tried]));
+  renderCount();
+});
+renderCount();
+
+const food = DATA.bakeries.length + DATA.matcha.length + DATA.desserts.length + DATA.restaurants.length + DATA.vegan.length;
+const shops = DATA.tea.length + DATA.menswear.length + DATA.vintage.length;
+document.getElementById("stats").innerHTML = [[food,"Places to eat"],[DATA.vegan.length,"Vegan"],[TODO.length,"To try"],[shops,"Shopping"]]
+  .map(([n,l]) => `<div class="stat"><div class="stat-n">${n}</div><div class="stat-l">${l}</div></div>`).join("");
+</script>
+</body>
+</html>
