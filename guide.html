@@ -61,6 +61,9 @@ section.block.alt{background:var(--paper)}
 .card-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:4px}
 .card-cat{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px}
 .card-desc{font-size:13px;line-height:1.72;color:var(--grey);margin-bottom:18px;flex:1}
+.card-book{font-size:12px;line-height:1.6;color:var(--ink);background:rgba(212,168,71,.12);border-left:2px solid var(--gold);padding:8px 12px;margin:-6px 0 18px}
+.card-book span{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7a5f10;margin-bottom:2px}
+.todo .t-book{font-size:12px;color:#7a5f10;margin-top:4px}
 .card-link{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-top:1px solid rgba(107,94,82,.14);padding-top:14px}
 .card-link:hover{color:var(--rust)}
 
@@ -183,7 +186,7 @@ footer p{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;col
 
 <footer>
   <a href="index.html">← London Halal Food Guide</a>
-  <p>Personal recommendations.<br>Check opening hours before you go.</p>
+  <p>Personal recommendations. Booking info from public listings, Dec 2026.<br>Check opening hours before you go.</p>
 </footer>
 
 <script>
@@ -214,7 +217,7 @@ const DATA = {
     {n:"Eat Tokyo", c:"Japanese · Traditional", d:"Traditional and low-key Japanese.", q:"Eat Tokyo London"},
     {n:"The Devonshire", c:"Pub · Sunday roast · Soho", d:"Best classic Sunday roast. (Also on the list: the Libertine in Soho.)", b:[["Sunday roast","top"]], q:"The Devonshire Soho London"},
     {n:"Colonel Saab", c:"Indian · Premium", d:"Premium and unique Indian flavours.", q:"Colonel Saab London"},
-    {n:"Yayaca", c:"Greek · Hackney", d:"Greek. The owner is from Ioannina (ο ιδιοκτήτης είναι Γιαννιώτης).", q:"Yayaca Restaurant Hackney"},
+    {n:"Yayacas", c:"Greek · Shoreditch", d:"Greek. The owner is from Ioannina (ο ιδιοκτήτης είναι Γιαννιώτης).", q:"Yayacas Shoreditch London"},
     {n:"Los Mochis", c:"Mexican × Japanese", d:"Mexican food with Japanese influence.", q:"Los Mochis London"},
     {n:"Noodle Inn", c:"Noodle bar · Budget", d:"Best budget noodle bar. Chinatown, or the bigger Shoreditch branch.", b:[["Walk-in only","warn"],["Budget"]], q:"Noodle Inn London"},
     {n:"Clos Maggiore", c:"French · Covent Garden", d:"The restaurant to propose in. Book 1–2 months ahead for the right slot. Lin thinks it's overrated.", b:[["Book 1–2 months ahead","warn"]], q:"Clos Maggiore London"},
@@ -228,7 +231,7 @@ const DATA = {
     {n:"Mildreds", c:"Vegan · Casual", d:"Fast-food style. Note: low in protein.", b:[["Casual","veg"]], q:"Mildreds London"},
     {n:"Tendril", c:"Vegan-ish · Intimate", d:"Intimate, Michelin-style, with vegetarian options.", b:[["Intimate","veg"]], q:"Tendril London"},
     {n:"Happy Carrot", c:"Vegan · Tasting portions", d:"Michelin-style portions, intimate room.", b:[["Intimate","veg"]], q:"Happy Carrot London"},
-    {n:"Holy Carrot", c:"Vegan · Spitalfields", d:"The laid-back option.", b:[["Laid back","veg"]], q:"Holy Carrot Spitalfields London"}
+    {n:"Holy Carrot", c:"Vegetarian · Spitalfields", d:"The laid-back option. This branch is vegetarian rather than fully vegan.", b:[["Laid back","veg"]], q:"Holy Carrot Spitalfields London"}
   ],
   tea: [
     {n:"Taylor of Old Bond Street", c:"Grooming · Mayfair", d:"Best grooming products store.", b:[["Grooming","top"]], q:"Taylor of Old Bond Street London"},
@@ -248,22 +251,43 @@ const DATA = {
   ]
 };
 
+// How to book, from public listings checked Dec 2026. Card policies are rarely published.
+const BOOK = {
+  "Fadiga Bolognese Ristorante":"Online booking unavailable on OpenTable. Call 020 3609 5536.",
+  "Madison's":"OpenTable, or call 020 3693 5160.",
+  "Dishoom":"Book on dishoom.com until 5:45pm; after that only groups of 6+. Most tables are walk-in. Amex listed at Covent Garden; Kensington lists Visa/Mastercard only, no cash.",
+  "Flat Iron":"Soho takes online bookings; Waterloo is walk-in only, other branches mostly walk-in. Takes cash and most cards, including Amex.",
+  "Sanjugo":"Probably SevenRooms. Counter walk-ins welcome.",
+  "Eat Tokyo":"Booking policy unclear. Call the branch.",
+  "The Devonshire":"Sunday roast reportedly released 3 weeks ahead, Thursdays 10:30am. Downstairs pub takes no bookings.",
+  "Colonel Saab":"OpenTable (Trafalgar Square or High Holborn).",
+  "Yayacas":"OpenTable.",
+  "Los Mochis":"OpenTable (City rooftop or Notting Hill).",
+  "Noodle Inn":"No bookings. Card payment uncertain, so bring some cash.",
+  "Clos Maggiore":"OpenTable, or call 020 4580 1174. £40 per person charge for late cancellation.",
+  "Gordon's Wine Bar":"No bookings. Arrive early.",
+  "Purezza":"OpenTable.",
+  "Studio Gauthier":"OpenTable or their website.",
+  "Mildreds":"OpenTable for a few tables; mostly walk-in.",
+  "Tendril":"OpenTable.",
+  "Holy Carrot":"FirstTable (up to 14 days ahead) or call 020 4580 1425."
+};
 const TODO = [
   {n:"De Amicis", d:'Italian. <a href="https://www.deamicis.co.uk" target="_blank" rel="noopener">deamicis.co.uk</a>'},
   {n:"La Mia Mamma", d:"Italian"},
-  {n:"Granger & Co", d:"For breakfast"},
+  {n:"Granger & Co", bk:"Breakfast is walk-in; evening bookings only.", d:"For breakfast"},
   {n:"Tasty Gyros", d:"Greek street food"},
   {n:"Rules Restaurant", d:"Covent Garden"},
-  {n:"Ronnie's", d:"Jermyn Street"},
-  {n:"Duke's Bar", d:"For a martini"},
-  {n:"Bar Termini", d:"Soho"},
-  {n:"Kricket", d:"Indian"},
+  {n:"Ronnie's", d:"Jermyn Street (couldn't find one there; may be the Ronnie's on Regent Street, next to Kith)"},
+  {n:"Duke's Bar", bk:"No bookings, walk-in only. Smart casual.", d:"For a martini"},
+  {n:"Bar Termini", bk:"Tock (1-hour slots, up to 5 people). Walk-ins welcome.", d:"Soho"},
+  {n:"Kricket", bk:"Own website (3 months ahead) or OpenTable.", d:"Indian"},
   {n:"Andy's Greek Taverna", d:"North London"},
-  {n:"Master Wei", d:"🍜 Biang biang noodles · Bloomsbury"},
-  {n:"Three Uncles", d:"🍗 Cantonese roast meats · Brixton"},
-  {n:"Yi-Ban", d:"🏮 Dim sum · Royal Docks"},
-  {n:"Etles", d:"🍲 Uyghur cuisine · Walthamstow"},
-  {n:"Min Jiang", d:"🦆 Peking duck · Kensington"},
+  {n:"Master Wei", bk:"Walk-in fine, or book on their site.", d:"🍜 Biang biang noodles · Bloomsbury"},
+  {n:"Three Uncles", bk:"Walk-in.", d:"🍗 Cantonese roast meats · Brixton"},
+  {n:"Yi-Ban", bk:"OpenTable, or call 020 7473 6699.", d:"🏮 Dim sum · Royal Docks"},
+  {n:"Etles", bk:"Phone only: 020 3620 6978.", d:"🍲 Uyghur cuisine · Walthamstow"},
+  {n:"Min Jiang", bk:"OpenTable. Pre-order the duck about 24 hours ahead on 020 7361 1988.", d:"🦆 Peking duck · Kensington"},
   {n:"Fiery Flavors", d:"🔥 Food from Hunan · Surrey Quays"}
 ];
 
@@ -277,6 +301,7 @@ document.querySelectorAll("[data-list]").forEach(el => {
       <div class="card-name">${esc(p.n)}</div>
       <div class="card-cat">${esc(p.c)}</div>
       <div class="card-desc">${esc(p.d)}</div>
+      ${BOOK[p.n] ? `<div class="card-book"><span>How to book</span>${esc(BOOK[p.n])}</div>` : ""}
       <a class="card-link" href="${maps(p.q || p.n + " London")}" target="_blank" rel="noopener">Open in Maps →</a>
     </div>`).join("");
 });
@@ -289,7 +314,7 @@ const renderCount = () => countEl.textContent = `${tried.size} of ${TODO.length}
 todoEl.innerHTML = TODO.map((t,i) => `
   <label>
     <input type="checkbox" data-n="${esc(t.n)}" ${tried.has(t.n) ? "checked" : ""}>
-    <div><div class="t-name">${esc(t.n)}</div><div class="t-note">${t.d}</div></div>
+    <div><div class="t-name">${esc(t.n)}</div><div class="t-note">${t.d}</div>${t.bk ? `<div class="t-book">${esc(t.bk)}</div>` : ""}</div>
   </label>`).join("");
 todoEl.addEventListener("change", e => {
   const n = e.target.dataset.n;
